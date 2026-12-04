@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- basic page info -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Paw Haven Animal Shelter</title>
+  <meta name="description" content="Learn about Paw Haven Animal Shelter's mission and meet the team caring for our animals.">
+  <link rel="icon" href="images/paw.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Abhaya Libre for normal text, Inria Serif for titles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700;800&family=Inria+Serif:wght@400;700&display=swap">
+
+  <!-- Bootstrap: grid, menu and pop-ups -->
+  <!-- Bootstrap Icons: arrows, phone, email and social media icons -->
+  <!-- Hover.css: the extra CSS library, for hover effects on buttons and cards -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css">
+  <!-- Swiper: the carousel library (CSS part) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+  <!-- My styles: load last, so my colours and fonts can change Bootstrap -->
+  <link rel="stylesheet" href="styles/styles.css">
+
+  <!-- Schema: tells Google that this website is an animal shelter, with its phone and address -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AnimalShelter",
+    "name": "Paw Haven Animal Shelter",
+    "description": "A caring animal shelter that rescues animals and connects them with forever families.",
+    "telephone": "+1-613-555-0142",
+    "email": "hello@pawhaven.example",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Example Street",
+      "addressLocality": "Ottawa",
+      "addressRegion": "ON",
+      "addressCountry": "CA"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- skip links: hidden until you press the Tab key.
+       They help keyboard users jump over the menu. -->
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+  <!-- header: logo + menu -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <!-- logo: links to the home page. The 2x image is for sharp screens (like phones) -->
+      <a class="navbar-brand site-logo" href="index.html">
+        <img src="images/logo-356.png" srcset="images/logo-356.png 1x, images/logo-712.png 2x"
+             width="178" height="52" alt="Paw Haven Animal Shelter – home">
+      </a>
+      <!-- hamburger button: only shows on mobile and tablet -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- menu links: aria-current="page" marks the page you are on now -->
+      <div class="collapse navbar-collapse justify-content-lg-end" id="mainNav">
+        <ul class="navbar-nav site-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html#available-pets">Adopt</a></li>
+          <li class="nav-item"><a class="nav-link" href="get-involved.html">Get Involved</a></li>
+          <li class="nav-item"><a class="nav-link" href="donate.html">Donate</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html" aria-current="page">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <h1 class="mb-4">About Us</h1>
+
+      <!-- who we are + our mission: 1 column on mobile, 2 columns on tablet and desktop -->
+      <div class="row g-5 mb-5">
+        <section class="col-md-6" aria-labelledby="who-title">
+          <picture>
+            <source media="(min-width: 768px)" srcset="images/about-who-1200.jpg 1200w" sizes="50vw">
+            <img src="images/about-who-600.jpg" srcset="images/about-who-600.jpg 600w, images/about-who-1200.jpg 1200w" sizes="100vw"
+                 width="1200" height="800" class="about-img mb-3" loading="lazy"
+                 alt="Two volunteers in blue Paw Haven shirts smiling at a golden dog, one touching noses with it">
+          </picture>
+          <h2 id="who-title">Who We Are</h2>
+          <p>Paw Haven is a caring animal shelter dedicated to rescuing and protecting animals in need. We provide a safe, loving environment where every pet gets a second chance at happiness.</p>
+        </section>
+
+        <section class="col-md-6" aria-labelledby="mission-title">
+          <picture>
+            <source media="(min-width: 768px)" srcset="images/about-mission-1200.jpg 1200w" sizes="50vw">
+            <img src="images/about-mission-600.jpg" srcset="images/about-mission-600.jpg 600w, images/about-mission-1200.jpg 1200w" sizes="100vw"
+                 width="1200" height="800" class="about-img mb-3" loading="lazy"
+                 alt="A volunteer sitting on the floor holding up a ball for a dog with a bandaged front leg">
+          </picture>
+          <h2 id="mission-title">Our Mission</h2>
+          <p>Our mission is to connect loving pets with forever families. Through rescue, care, and adoption, we strive to give every animal the happy life they deserve.</p>
+        </section>
+      </div>
+    </div>
+
+    <!-- our team: a carousel on mobile and tablet, 3 cards in a row on desktop -->
+    <section class="container mb-5 position-relative text-center" aria-labelledby="team-title">
+      <img src="images/paw.svg" alt="" class="section-paw paw-right" width="64" height="64">
+      <h2 id="team-title" class="section-title">Our Team</h2>
+        <p class="carousel-hint" id="team-hint">Click a card or use the arrows to see more.</p>
+        <!-- carousel: the middle card is the main one.
+             Click a side card or an arrow to move it to the middle. -->
+        <div aria-describedby="team-hint" class="carousel-wrap team-wrap" role="region" aria-roledescription="carousel" aria-label="Team members">
+          <!-- left arrow: a thin arrow drawn with SVG (like my Figma) -->
+          <button type="button" class="carousel-btn prev team-prev" aria-label="Previous team member">
+            <svg viewBox="0 0 40 70" aria-hidden="true"><polyline points="34,4 6,35 34,66"/></svg>
+          </button>
+          <!-- each card is one "slide". We have each card 2 times, so the carousel can loop -->
+          <div class="swiper team-swiper">
+            <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <article class="ph-card hvr-grow w-100">
+                <img src="images/team-daniel-400.jpg" srcset="images/team-daniel-400.jpg 400w, images/team-daniel-800.jpg 800w"
+                     sizes="(min-width: 992px) 30vw, (min-width: 768px) 45vw, 75vw"
+                     width="400" height="600" alt="Daniel kneeling in a sunny park next to a golden retriever" class="ph-card-img crop-daniel" loading="lazy">
+                <h3>Daniel</h3>
+                <p class="fw-bold mb-1">Animal Care Specialist</p>
+                <p>Daniel is passionate about helping animals feel safe, loved, and ready for their forever homes.</p>
+                <button type="button" class="btn btn-primary btn-sm hvr-float" data-bs-toggle="modal" data-bs-target="#team-daniel-modal">
+                  View Profile<span class="visually-hidden"> of Daniel</span>
+                </button>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="ph-card hvr-grow w-100">
+                <img src="images/team-alex-400.jpg" srcset="images/team-alex-400.jpg 400w, images/team-alex-800.jpg 800w"
+                     sizes="(min-width: 992px) 30vw, (min-width: 768px) 45vw, 75vw"
+                     width="400" height="400" alt="Alex in blue scrubs and a stethoscope, sitting beside a German Shepherd mix on an exam table" class="ph-card-img " loading="lazy">
+                <h3>Alex</h3>
+                <p class="fw-bold mb-1">Veterinary Technician</p>
+                <p>Alex is dedicated to keeping animals healthy, comfortable, and happy through gentle care and attention.</p>
+                <button type="button" class="btn btn-primary btn-sm hvr-float" data-bs-toggle="modal" data-bs-target="#team-alex-modal">
+                  View Profile<span class="visually-hidden"> of Alex</span>
+                </button>
+              </article>
+            </div>
+            <div class="swiper-slide">
+              <article class="ph-card hvr-grow w-100">
+                <img src="images/team-sophie-400.jpg" srcset="images/team-sophie-400.jpg 400w, images/team-sophie-800.jpg 800w"
+                     sizes="(min-width: 992px) 30vw, (min-width: 768px) 45vw, 75vw"
+                     width="400" height="267" alt="Sophie laughing while a fluffy brown dog gives her a kiss on the cheek" class="ph-card-img crop-sophie" loading="lazy">
+                <h3>Sophie</h3>
+                <p class="fw-bold mb-1">Animal Care Specialist</p>
+                <p>Sophie is passionate about caring for animals and helping them feel safe, loved, and ready for a new home.</p>
+                <button type="button" class="btn btn-primary btn-sm hvr-float" data-bs-toggle="modal" data-bs-target="#team-sophie-modal">
+                  View Profile<span class="visually-hidden"> of Sophie</span>
+                </button>
+              </article>
+            </div>
+            <div class="swiper-slide is-copy">
+              <article class="ph-card hvr-grow w-100">
+                <img src="images/team-daniel-400.jpg" srcset="images/team-daniel-400.jpg 400w, images/team-daniel-800.jpg 800w"
+                     sizes="(min-width: 992px) 30vw, (min-width: 768px) 45vw, 75vw"
+                     width="400" height="600" alt="Daniel kneeling in a sunny park next to a golden retriever" class="ph-card-img crop-daniel" loading="lazy">
+                <h3>Daniel</h3>
+                <p class="fw-bold mb-1">Animal Care Specialist</p>
+                <p>Daniel is passionate about helping animals feel safe, loved, and ready for their forever homes.</p>
+                <button type="button" class="btn btn-primary btn-sm hvr-float" data-bs-toggle="modal" data-bs-target="#team-daniel-modal">
+                  View Profile<span class="visually-hidden"> of Daniel</span>
+                </button>
+              </article>
+            </div>
+            <div class="swiper-slide is-copy">
+              <article class="ph-card hvr-grow w-100">
+                <img src="images/team-alex-400.jpg" srcset="images/team-alex-400.jpg 400w, images/team-alex-800.jpg 800w"
+                     sizes="(min-width: 992px) 30vw, (min-width: 768px) 45vw, 75vw"
+                     width="400" height="400" alt="Alex in blue scrubs and a stethoscope, sitting beside a German Shepherd mix on an exam table" class="ph-card-img " loading="lazy">
+                <h3>Alex</h3>
+                <p class="fw-bold mb-1">Veterinary Technician</p>
+                <p>Alex is dedicated to keeping animals healthy, comfortable, and happy through gentle care and attention.</p>
+                <button type="button" class="btn btn-primary btn-sm hvr-float" data-bs-toggle="modal" data-bs-target="#team-alex-modal">
+                  View Profile<span class="visually-hidden"> of Alex</span>
+                </button>
+              </article>
+            </div>
+            <div class="swiper-slide is-copy">
+              <article class="ph-card hvr-grow w-100">
+                <img src="images/team-sophie-400.jpg" srcset="images/team-sophie-400.jpg 400w, images/team-sophie-800.jpg 800w"
+                     sizes="(min-width: 992px) 30vw, (min-width: 768px) 45vw, 75vw"
+                     width="400" height="267" alt="Sophie laughing while a fluffy brown dog gives her a kiss on the cheek" class="ph-card-img crop-sophie" loading="lazy">
+                <h3>Sophie</h3>
+                <p class="fw-bold mb-1">Animal Care Specialist</p>
+                <p>Sophie is passionate about caring for animals and helping them feel safe, loved, and ready for a new home.</p>
+                <button type="button" class="btn btn-primary btn-sm hvr-float" data-bs-toggle="modal" data-bs-target="#team-sophie-modal">
+                  View Profile<span class="visually-hidden"> of Sophie</span>
+                </button>
+              </article>
+            </div>
+            </div>
+          </div>
+          <!-- right arrow -->
+          <button type="button" class="carousel-btn next team-next" aria-label="Next team member">
+            <svg viewBox="0 0 40 70" aria-hidden="true"><polyline points="6,4 34,35 6,66"/></svg>
+          </button>
+        </div>
+      <button type="button" class="btn btn-primary btn-lg hvr-float mt-4" data-bs-toggle="modal"
+              data-bs-target="#comingSoonModal" data-feature="More about Paw Haven">Learn More</button>
+    </section>
+  </main>
+
+  <!-- pop-up for each team member: opens with the "View Profile" button -->
+  <div class="modal fade" role="dialog" id="team-daniel-modal" tabindex="-1" aria-labelledby="team-daniel-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-3" id="team-daniel-title">Daniel – Animal Care Specialist</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-5">
+              <img src="images/team-daniel-400.jpg" srcset="images/team-daniel-400.jpg 400w, images/team-daniel-800.jpg 800w"
+                   sizes="(min-width: 768px) 320px, 90vw" width="400" height="600"
+                   alt="Daniel kneeling in a sunny park next to a golden retriever" class="modal-img crop-daniel" loading="lazy">
+            </div>
+            <div class="col-md-7">
+              <p>Daniel looks after the dogs' daily routines – feeding, walks and lots of play. He helps shy animals build confidence so they are ready to meet their new families.</p>
+              <p><strong class="team-fav">Favourite part of the job:</strong> Long morning walks with the big dogs</p>
+              <a href="contact.html" class="btn btn-primary hvr-float mt-2">Contact Our Team</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" role="dialog" id="team-alex-modal" tabindex="-1" aria-labelledby="team-alex-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-3" id="team-alex-title">Alex – Veterinary Technician</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-5">
+              <img src="images/team-alex-400.jpg" srcset="images/team-alex-400.jpg 400w, images/team-alex-800.jpg 800w"
+                   sizes="(min-width: 768px) 320px, 90vw" width="400" height="400"
+                   alt="Alex in blue scrubs and a stethoscope, sitting beside a German Shepherd mix on an exam table" class="modal-img " loading="lazy">
+            </div>
+            <div class="col-md-7">
+              <p>Alex supports our veterinarians with check-ups, vaccinations and recovery care. Every new arrival gets a full health check from Alex before they are ready for adoption.</p>
+              <p><strong class="team-fav">Favourite part of the job:</strong> Seeing a recovered pet go home</p>
+              <a href="contact.html" class="btn btn-primary hvr-float mt-2">Contact Our Team</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" role="dialog" id="team-sophie-modal" tabindex="-1" aria-labelledby="team-sophie-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-3" id="team-sophie-title">Sophie – Animal Care Specialist</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-5">
+              <img src="images/team-sophie-400.jpg" srcset="images/team-sophie-400.jpg 400w, images/team-sophie-800.jpg 800w"
+                   sizes="(min-width: 768px) 320px, 90vw" width="400" height="267"
+                   alt="Sophie laughing while a fluffy brown dog gives her a kiss on the cheek" class="modal-img crop-sophie" loading="lazy">
+            </div>
+            <div class="col-md-7">
+              <p>Sophie matches pets with adopters. She gets to know every animal's personality so she can help each family find the right companion.</p>
+              <p><strong class="team-fav">Favourite part of the job:</strong> Adoption day photos</p>
+              <a href="contact.html" class="btn btn-primary hvr-float mt-2">Contact Our Team</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer: the same links as the menu + social media -->
+  <footer class="site-footer container mt-5 pt-4 pb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links list-unstyled d-flex flex-wrap justify-content-center gap-2 gap-md-3 mb-0">
+          <li><a href="index.html#available-pets">Adopt</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- social media icons open in a new tab. aria-label tells screen readers the name -->
+      <ul class="social-links list-unstyled d-flex gap-3 mb-0">
+        <li><a href="https://www.instagram.com" class="hvr-grow" target="_blank" rel="noopener" aria-label="Paw Haven on Instagram (opens in a new tab)"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.facebook.com" class="hvr-grow" target="_blank" rel="noopener" aria-label="Paw Haven on Facebook (opens in a new tab)"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.youtube.com" class="hvr-grow" target="_blank" rel="noopener" aria-label="Paw Haven on YouTube (opens in a new tab)"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+    <p class="copyright text-center text-md-start mt-3 mb-0">&copy; 2026 Paw Haven Animal Shelter</p>
+  </footer>
+
+  <!-- "coming soon" pop-up: used by the Learn More and View All Pets buttons.
+       My JS changes the text to show which button was clicked. -->
+  <div class="modal fade" role="dialog" id="comingSoonModal" tabindex="-1" aria-labelledby="comingSoonTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-3">
+        <div class="modal-header border-0">
+          <h2 class="modal-title fs-3 w-100" id="comingSoonTitle">Coming Soon</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="images/paw.svg" alt="" width="72" height="72" class="mb-3">
+          <p class="mb-0"><span id="comingSoonFeature">This section</span> is coming soon. We're working on it – thanks for your patience!</p>
+        </div>
+        <div class="modal-footer border-0 justify-content-center">
+          <a href="contact.html" class="btn btn-primary hvr-float">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- scripts: Bootstrap JS (menu and pop-ups), Swiper JS (carousels), then my own JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

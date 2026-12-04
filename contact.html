@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- basic page info -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Paw Haven Animal Shelter</title>
+  <meta name="description" content="Questions about adoption or volunteering? Contact Paw Haven Animal Shelter in Ottawa.">
+  <link rel="icon" href="images/paw.svg" type="image/svg+xml">
+
+  <!-- Google Fonts: Abhaya Libre for normal text, Inria Serif for titles -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@400;700;800&family=Inria+Serif:wght@400;700&display=swap">
+
+  <!-- Bootstrap: grid, menu and pop-ups -->
+  <!-- Bootstrap Icons: arrows, phone, email and social media icons -->
+  <!-- Hover.css: the extra CSS library, for hover effects on buttons and cards -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css">
+
+  <!-- My styles: load last, so my colours and fonts can change Bootstrap -->
+  <link rel="stylesheet" href="styles/styles.css">
+
+  <!-- Schema: tells Google that this website is an animal shelter, with its phone and address -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AnimalShelter",
+    "name": "Paw Haven Animal Shelter",
+    "description": "A caring animal shelter that rescues animals and connects them with forever families.",
+    "telephone": "+1-613-555-0142",
+    "email": "hello@pawhaven.example",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "123 Example Street",
+      "addressLocality": "Ottawa",
+      "addressRegion": "ON",
+      "addressCountry": "CA"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- skip links: hidden until you press the Tab key.
+       They help keyboard users jump over the menu. -->
+  <a class="skip-link visually-hidden-focusable" href="#main">Skip to main content</a>
+
+  <!-- header: logo + menu -->
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <!-- logo: links to the home page. The 2x image is for sharp screens (like phones) -->
+      <a class="navbar-brand site-logo" href="index.html">
+        <img src="images/logo-356.png" srcset="images/logo-356.png 1x, images/logo-712.png 2x"
+             width="178" height="52" alt="Paw Haven Animal Shelter – home">
+      </a>
+      <!-- hamburger button: only shows on mobile and tablet -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+              aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- menu links: aria-current="page" marks the page you are on now -->
+      <div class="collapse navbar-collapse justify-content-lg-end" id="mainNav">
+        <ul class="navbar-nav site-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html#available-pets">Adopt</a></li>
+          <li class="nav-item"><a class="nav-link" href="get-involved.html">Get Involved</a></li>
+          <li class="nav-item"><a class="nav-link" href="donate.html">Donate</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container position-relative">
+    <img src="images/paw.svg" alt="" class="section-paw paw-right" width="64" height="64">
+    <!-- paw print: only decoration, so alt="" (screen readers skip it) -->
+    <h1 class="mb-4">Contact Us</h1>
+
+    <div class="row g-5">
+      <section class="col-md-6" aria-labelledby="question-title">
+        <h2 id="question-title" class="fs-3">Have a Question?</h2>
+        <p>Have questions about adoption, volunteering, or our animals? We'd love to hear from you! Fill out the form below, and our team will get back to you soon.</p>
+
+        <!-- contact form: this is a demo, so nothing is really sent.
+             Every field has a label, and "required" means it cannot be empty. -->
+        <form id="contactForm" class="mt-4" novalidate>
+          <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+            <div class="invalid-feedback">Please enter a valid email address.</div>
+          </div>
+          <div class="mb-3">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            <div class="invalid-feedback">Please write a message.</div>
+          </div>
+          <div class="text-end">
+            <button type="submit" class="btn btn-primary hvr-float">Send Message</button>
+          </div>
+          <!-- the thank-you message shows here (screen readers will read it) -->
+          <div id="formStatus" class="mt-3" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- contact information: phone and email links open the phone app or the email app -->
+      <section class="col-md-6 contact-divider ps-md-5" aria-labelledby="info-title">
+        <h2 id="info-title" class="fs-3">Contact Information</h2>
+        <p>You can reach our team by phone, email, or visit us in person. We're always happy to help with your questions about adoption, volunteering, and animal care.</p>
+        <dl class="contact-info">
+          <dt>Phone</dt>
+          <dd><i class="bi bi-telephone me-2" aria-hidden="true"></i><a href="tel:+16135550142">(613) 555-0142</a></dd>
+          <dt>Email</dt>
+          <dd><i class="bi bi-envelope me-2" aria-hidden="true"></i><a href="mailto:hello@pawhaven.example">hello@pawhaven.example</a></dd>
+          <dt>Address</dt>
+          <dd><i class="bi bi-geo-alt me-2" aria-hidden="true"></i><address class="d-inline">123 Example Street, Ottawa, ON</address></dd>
+        </dl>
+        <!-- Google map: title tells screen readers what the map is -->
+        <iframe class="map-frame" title="Map of Paw Haven's location in Ottawa"
+                src="https://maps.google.com/maps?q=Ottawa%2C%20ON&amp;z=12&amp;output=embed"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </section>
+    </div>
+  </main>
+
+  <!-- footer: the same links as the menu + social media -->
+  <footer class="site-footer container mt-5 pt-4 pb-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <nav aria-label="Footer navigation">
+        <ul class="footer-links list-unstyled d-flex flex-wrap justify-content-center gap-2 gap-md-3 mb-0">
+          <li><a href="index.html#available-pets">Adopt</a></li>
+          <li><a href="get-involved.html">Get Involved</a></li>
+          <li><a href="donate.html">Donate</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <!-- social media icons open in a new tab. aria-label tells screen readers the name -->
+      <ul class="social-links list-unstyled d-flex gap-3 mb-0">
+        <li><a href="https://www.instagram.com" class="hvr-grow" target="_blank" rel="noopener" aria-label="Paw Haven on Instagram (opens in a new tab)"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.facebook.com" class="hvr-grow" target="_blank" rel="noopener" aria-label="Paw Haven on Facebook (opens in a new tab)"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+        <li><a href="https://www.youtube.com" class="hvr-grow" target="_blank" rel="noopener" aria-label="Paw Haven on YouTube (opens in a new tab)"><i class="bi bi-youtube" aria-hidden="true"></i></a></li>
+      </ul>
+    </div>
+    <p class="copyright text-center text-md-start mt-3 mb-0">&copy; 2026 Paw Haven Animal Shelter</p>
+  </footer>
+
+  <!-- "coming soon" pop-up: used by the Learn More and View All Pets buttons.
+       My JS changes the text to show which button was clicked. -->
+  <div class="modal fade" role="dialog" id="comingSoonModal" tabindex="-1" aria-labelledby="comingSoonTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center p-3">
+        <div class="modal-header border-0">
+          <h2 class="modal-title fs-3 w-100" id="comingSoonTitle">Coming Soon</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img src="images/paw.svg" alt="" width="72" height="72" class="mb-3">
+          <p class="mb-0"><span id="comingSoonFeature">This section</span> is coming soon. We're working on it – thanks for your patience!</p>
+        </div>
+        <div class="modal-footer border-0 justify-content-center">
+          <a href="contact.html" class="btn btn-primary hvr-float">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- scripts: Bootstrap JS (menu and pop-ups), Swiper JS (carousels), then my own JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,656 @@
+/***************************
+        variables
+***************************/
+
+/* I keep all my colours and fonts here, so I can change them in one place.
+   The "--bs-" variables change Bootstrap's default colours to my Paw Haven colours. */
+:root {
+  /* Paw Haven colours (from my Figma design) */
+  --ph-cream: #f3ece2;        /* page background */
+  --ph-blush: #f3d6cf;        /* cards and circles */
+  --ph-rose: #edd0c9;         /* menu buttons */
+  --ph-rose-light: #f5ede6;   /* menu button for the page you are on */
+  --ph-pink: #a85454;         /* buttons (darker than my Figma pink, so white text is easy to read) */
+  --ph-pink-dark: #8c4343;    /* button hover */
+  --ph-brown: #4a342c;        /* titles, lines and outlines */
+  --ph-brown-mid: #6f3f2b;    /* menu text and icons */
+  --ph-text-muted: #6f5145;   /* normal text */
+
+  /* fonts */
+  --ph-font-heading: "Inria Serif", Georgia, serif;
+  --ph-font-body: "Abhaya Libre", Georgia, serif;
+
+  /* change the Bootstrap default colours */
+  --bs-body-bg: var(--ph-cream);
+  --bs-body-color: var(--ph-text-muted);
+  --bs-body-font-family: var(--ph-font-body);
+  --bs-body-font-size: 1.125rem;
+  --bs-heading-color: var(--ph-brown);
+  --bs-primary: var(--ph-pink);
+  --bs-primary-rgb: 168, 84, 84;
+  --bs-secondary: var(--ph-brown);
+  --bs-secondary-rgb: 74, 52, 44;
+  --bs-link-color: var(--ph-brown-mid);
+  --bs-link-color-rgb: 111, 63, 43;
+  --bs-link-hover-color: var(--ph-pink-dark);
+  --bs-link-hover-color-rgb: 140, 67, 67;
+  --bs-border-color: #d9c3b8;
+  --bs-focus-ring-color: rgba(74, 52, 44, 0.45);
+}
+
+
+/***************************
+         mobile
+   (default styles)
+***************************/
+
+/* I write the mobile styles first.
+   Then the tablet and desktop parts below only change what is different. */
+
+/* ----- base ----- */
+
+/* smooth scroll when a link jumps to a section on the same page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* keep the footer at the bottom of the screen, even when a page is short */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* main takes all the free space, so the footer is pushed down */
+main {
+  flex: 1 0 auto;
+}
+
+/* titles use Inria Serif.
+   700 is the boldest weight of this font, so I add a thin outline to make it a little bolder. */
+h1, h2, h3 {
+  font-family: var(--ph-font-heading);
+  font-weight: 700;
+  -webkit-text-stroke: 0.6px currentColor;
+}
+
+/* small titles use Abhaya Libre */
+h4, h5, h6 {
+  font-family: var(--ph-font-body);
+  font-weight: 700;
+}
+
+/* when we jump to a section, leave a little space at the top */
+section {
+  scroll-margin-top: 1.5rem;
+}
+
+/* a clear brown outline when you use the keyboard (Tab key),
+   so you can always see where you are on the page */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--ph-brown);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* ----- skip links ----- */
+
+/* the skip links are hidden by Bootstrap (visually-hidden-focusable).
+   When you press Tab, they show here in the top left corner. */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  background: var(--ph-brown);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+}
+
+/* no outline on the section we jump to */
+#how-it-works:focus {
+  outline: none;
+}
+
+/* ----- buttons ----- */
+
+/* I change Bootstrap's .btn-primary with its own variables,
+   so all states (hover, active, focus) use my colours */
+.btn-primary {
+  --bs-btn-bg: var(--ph-pink);
+  --bs-btn-border-color: var(--ph-brown);
+  --bs-btn-color: #fff;
+  --bs-btn-hover-bg: var(--ph-pink-dark);
+  --bs-btn-hover-border-color: var(--ph-brown);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-active-bg: var(--ph-pink-dark);
+  --bs-btn-active-border-color: var(--ph-brown);
+  --bs-btn-focus-shadow-rgb: 74, 52, 44;
+  --bs-btn-border-radius: 0;
+  --bs-btn-font-weight: 700;
+  border-width: 2px;
+  background-image: none;
+  box-shadow: 4px 4px 0 var(--ph-brown); /* brown shadow, like the buttons in my Figma */
+  padding-inline: 1.75rem;
+}
+
+/* small buttons (inside the cards) get a smaller shadow */
+.btn-sm.btn-primary {
+  box-shadow: 3px 3px 0 var(--ph-brown);
+  padding-inline: 0.9rem;
+}
+
+/* ----- header and menu ----- */
+
+.site-header {
+  padding-block: 0.75rem;
+}
+
+.site-logo img {
+  width: 178px;
+  height: auto;
+}
+
+/* hamburger button: no border, brown lines */
+.navbar-toggler {
+  border: 0;
+  color: var(--ph-brown-mid);
+}
+
+.navbar-toggler-icon {
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%236f3f2b' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  width: 2rem;
+  height: 2rem;
+}
+
+/* menu links: on mobile they are big pink buttons, one per line (like my Figma mobile menu) */
+.site-nav .nav-link {
+  background: var(--ph-rose);
+  color: var(--ph-brown-mid);
+  font-weight: 800;
+  font-size: 1.3rem;
+  text-align: center;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  margin: 0.35rem 0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* hover: dark brown background with light text (same as my Figma) */
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+  background: var(--ph-brown-mid);
+  color: var(--ph-cream);
+}
+
+/* the page you are on now: lighter background and underline */
+.site-nav .nav-link[aria-current="page"] {
+  background: var(--ph-rose-light);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* the page you are on now + hover: also dark brown, so the text is easy to read */
+.site-nav .nav-link[aria-current="page"]:hover,
+.site-nav .nav-link[aria-current="page"]:focus-visible {
+  background: var(--ph-brown-mid);
+  color: var(--ph-cream);
+}
+
+/* ----- paw prints (decoration) ----- */
+
+/* the paws are hidden on mobile, because the screen is small and they would cover the titles */
+.section-paw {
+  display: none;
+  position: absolute;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  pointer-events: none; /* you cannot click them */
+}
+
+/* both paws lean to the inside of the page */
+.section-paw.paw-left {
+  left: 4%;
+  transform: rotate(20deg);
+}
+
+.section-paw.paw-right {
+  right: 4%;
+  transform: rotate(-20deg);
+}
+
+/* ----- hero ----- */
+
+/* the photo keeps a 3:2 shape and fills the space without stretching */
+.hero-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.hero-title {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+.hero-text {
+  font-family: var(--ph-font-heading);
+  font-size: 1.15rem;
+}
+
+/* ----- section titles ----- */
+
+.section-title {
+  font-size: 1.75rem;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+/* ----- cards (pets and team) ----- */
+
+.ph-card {
+  background: var(--ph-blush);
+  border: 1px solid var(--ph-brown);
+  padding: 1.25rem;
+  height: 100%;
+}
+
+/* all card photos are square, so the cards look the same */
+.ph-card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.ph-card h3 {
+  font-family: var(--ph-font-body);
+  font-size: 1.5rem;
+  margin: 0.75rem 0 0.15rem;
+}
+
+.ph-card p {
+  color: var(--ph-brown);
+  margin-bottom: 0.75rem;
+}
+
+/* Hover.css "grow" makes things 10% bigger. That is too much for my cards
+   (they touch each other), so I make it only 3% bigger. */
+.ph-card.hvr-grow:hover,
+.ph-card.hvr-grow:focus-within {
+  transform: scale(1.03);
+}
+
+/* move some photos, so the face is not cut off in the square */
+.crop-daniel {
+  object-position: center 30%;
+}
+
+.crop-sophie {
+  object-position: 35% center;
+}
+
+.crop-buddy {
+  object-position: center 40%;
+}
+
+/* ----- carousels (Swiper) ----- */
+
+/* small text under the title, so people know they can click */
+.carousel-hint {
+  text-align: center;
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+/* the box around the carousel.
+   The padding makes space on the left and right, so the arrows sit outside the cards. */
+.carousel-wrap {
+  position: relative;
+  padding-inline: 2.25rem;
+}
+
+.swiper {
+  padding-block: 1rem;
+}
+
+.swiper-slide {
+  height: auto;
+  transition: transform 0.35s ease, opacity 0.35s ease, filter 0.35s ease;
+}
+
+/* side cards: smaller, lighter and a little grey, so the middle card stands out */
+.pets-swiper .swiper-slide:not(.swiper-slide-active),
+.team-swiper .swiper-slide:not(.swiper-slide-active) {
+  transform: scale(0.86);
+  opacity: 0.6;
+  filter: grayscale(35%);
+  cursor: pointer; /* shows a hand, so people know they can click it */
+}
+
+/* the arrows: thin brown lines (like my Figma), in the space outside the cards */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  width: 2rem;
+  height: 3.5rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ph-brown);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* the arrow line is drawn with SVG. stroke = the colour and thickness of the line */
+.carousel-btn svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* hover: turn pink and get a little bigger */
+.carousel-btn:hover {
+  color: var(--ph-pink);
+  transform: translateY(-50%) scale(1.15);
+}
+
+.carousel-btn.prev {
+  left: 0;
+}
+
+.carousel-btn.next {
+  right: 0;
+}
+
+/* ----- how adoption works ----- */
+
+/* each step is a pink circle with the text in the middle */
+.step-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 15rem);
+  aspect-ratio: 1 / 1; /* always a perfect circle */
+  margin-inline: auto;
+  padding: 1.5rem;
+  background: var(--ph-blush);
+  border-radius: 50%;
+  text-align: center;
+}
+
+.step-circle .step-num {
+  font-weight: 700;
+  color: var(--ph-brown);
+}
+
+.step-circle h3 {
+  font-family: var(--ph-font-body);
+  font-size: 1.35rem;
+}
+
+.step-circle p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* the arrow between two circles (only shows on tablet and desktop) */
+.step-arrow {
+  font-size: 2.5rem;
+  color: var(--ph-brown);
+}
+
+/* ----- about page ----- */
+
+.about-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+/* ----- contact page ----- */
+
+/* form fields: light background and brown border */
+.form-control {
+  background: #fffaf5;
+  border-color: var(--ph-brown);
+  border-radius: 0.35rem;
+}
+
+.form-label {
+  font-weight: 700;
+  color: var(--ph-brown);
+}
+
+.contact-info dt {
+  color: var(--ph-brown);
+}
+
+.contact-info i {
+  color: var(--ph-brown-mid);
+}
+
+/* the Google map keeps a 4:3 shape on every screen */
+.map-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--ph-brown);
+}
+
+/* ----- pop-up windows (Bootstrap modals) ----- */
+
+.modal-content {
+  background: var(--ph-cream);
+  border: 2px solid var(--ph-brown);
+  border-radius: 0;
+}
+
+.modal-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.pet-facts dt {
+  color: var(--ph-brown);
+}
+
+/* ----- footer ----- */
+
+.site-footer {
+  border-top: 1px solid var(--ph-brown);
+}
+
+.footer-links a {
+  color: var(--ph-brown);
+  font-size: 1.15rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+/* footer links: turn pink on hover */
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--ph-pink);
+  text-decoration: underline;
+}
+
+/* social media icons. inline-block is needed so Hover.css can make them bigger */
+.social-links a {
+  display: inline-block;
+  color: var(--ph-brown-mid);
+  font-size: 2rem;
+}
+
+/* social media icons: turn pink on hover (Hover.css "grow" makes them bigger) */
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--ph-pink);
+}
+
+.copyright {
+  font-size: 0.95rem;
+  color: var(--ph-brown);
+}
+
+/* ----- coming soon pages (Get Involved and Donate) ----- */
+
+.coming-soon-paw {
+  width: 96px;
+  height: 96px;
+}
+
+.coming-soon-label,
+.team-fav {
+  color: var(--ph-brown-mid);
+}
+
+
+/***************************
+         tablet
+     (768px and up)
+***************************/
+
+@media (min-width: 768px) {
+
+  /* now there is enough space, so show the paw prints */
+  .section-paw {
+    display: block;
+  }
+
+  /* bigger titles */
+  .hero-title {
+    font-size: 2.6rem;
+  }
+
+  .section-title {
+    font-size: 2.1rem;
+  }
+
+  /* more space for the arrows, and bigger arrows */
+  .carousel-wrap {
+    padding-inline: 4rem;
+  }
+
+  .carousel-btn {
+    width: 2.5rem;
+    height: 4.5rem;
+  }
+
+  /* a line between the contact form and the contact information */
+  .contact-divider {
+    border-left: 1px solid var(--ph-brown);
+  }
+
+  /* a small line between the footer links */
+  .footer-links li + li {
+    border-left: 1px solid var(--ph-brown);
+    padding-left: 0.75rem;
+  }
+}
+
+
+/***************************
+         desktop
+     (992px and up)
+***************************/
+
+@media (min-width: 992px) {
+
+  /* menu links: small pills in one row (not big buttons any more) */
+  .site-nav .nav-link {
+    font-size: 1.15rem;
+    padding: 0.4rem 0.9rem;
+    margin: 0.25rem;
+  }
+
+  /* bigger titles */
+  .hero-title {
+    font-size: 3.25rem;
+  }
+
+  .section-title {
+    font-size: 2.5rem;
+  }
+
+  /* even more space for the arrows on big screens */
+  .carousel-wrap {
+    padding-inline: 5rem;
+  }
+
+  .carousel-btn {
+    width: 2.75rem;
+    height: 5rem;
+  }
+
+  /* team: on desktop it is NOT a carousel.
+     My JS turns Swiper off here, and the 3 cards sit in a row with CSS grid. */
+  .team-swiper {
+    overflow: visible; /* so the hover effect is not cut off at the sides */
+  }
+
+  .team-swiper .swiper-wrapper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* hide the copy cards (they are only needed for the loop on small screens) */
+  .team-swiper .swiper-slide.is-copy {
+    display: none;
+  }
+
+  /* all 3 team cards look the same (not faded) */
+  .team-swiper .swiper-slide:not(.swiper-slide-active) {
+    transform: none;
+    opacity: 1;
+    filter: none;
+    cursor: auto;
+  }
+
+  /* no hint and no arrows for the team on desktop */
+  .team-wrap .carousel-btn,
+  #team-hint {
+    display: none;
+  }
+
+  /* no arrows, so the team does not need the side space */
+  .team-wrap {
+    padding-inline: 0;
+  }
+}
+
+
+/***************************
+      reduced motion
+***************************/
+
+/* some people turn on "reduce motion" on their computer or phone,
+   because moving things can make them feel sick. Then we stop the animations. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
